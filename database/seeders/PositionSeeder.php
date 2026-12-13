@@ -9,7 +9,7 @@ class PositionSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('positions')->insert([
+        $positions = [
             [
                 'code' => 'FE',
                 'name' => 'Frontend Developer',
@@ -25,6 +25,17 @@ class PositionSeeder extends Seeder
                 'name' => 'System Analyst',
                 'description' => 'Bertanggung jawab menganalisis kebutuhan sistem.'
             ],
-        ]);
+        ];
+
+        foreach ($positions as $position) {
+            DB::table('positions')->updateOrInsert(
+                ['code' => $position['code']],
+                [
+                    'name' => $position['name'],
+                    'description' => $position['description'],
+                    'updated_at' => now(),
+                ]
+            );
+        }
     }
 }

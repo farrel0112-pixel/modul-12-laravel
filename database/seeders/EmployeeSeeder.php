@@ -3,13 +3,15 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Employee;
+use App\Models\Position;
 use Illuminate\Support\Facades\DB;
 
 class EmployeeSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('employees')->insert([
+        DB::table('employees')->insertOrIgnore([
             [
                 'firstname' => 'Purnama',
                 'lastname' => 'Anaking',
@@ -32,5 +34,10 @@ class EmployeeSeeder extends Seeder
                 'position_id' => 3
             ],
         ]);
+
+        Employee::factory()
+            ->count(200)
+            ->recycle(Position::all())
+            ->create();
     }
 }

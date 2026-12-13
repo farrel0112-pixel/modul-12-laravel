@@ -15,6 +15,8 @@ class Employee extends Model
         'email',
         'age',
         'position_id',
+        'original_filename',
+        'encrypted_filename',
     ];
 
     public function position()

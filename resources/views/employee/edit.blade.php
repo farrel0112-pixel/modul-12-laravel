@@ -5,7 +5,7 @@
 @section('content')
     <h2>Edit Karyawan</h2>
 
-    <form action="{{ route('employees.update', $employee->id) }}" method="POST">
+    <form action="{{ route('employees.update', $employee->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -30,6 +30,14 @@
                 </option>
             @endforeach
         </select>
+
+        <p>Upload CV Baru (PDF)</p>
+        <input type="file" name="cv" accept=".pdf,application/pdf">
+
+        @if ($employee->original_filename)
+            <p>CV Saat Ini: {{ $employee->original_filename }}</p>
+            <small>Kosongkan jika tidak ingin mengganti CV.</small>
+        @endif
 
         <br><br>
         <button type="submit">Update</button>

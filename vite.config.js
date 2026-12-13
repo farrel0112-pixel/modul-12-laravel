@@ -17,6 +17,16 @@ export default defineConfig({
         tailwindcss(),
     ],
     server: {
+        host: '127.0.0.1',
+        port: 5173,
+        strictPort: true,
+        origin: 'http://127.0.0.1:5173',
+        cors: {
+            origin: 'http://127.0.0.1:8000',
+        },
+        hmr: {
+            host: '127.0.0.1',
+        },
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
